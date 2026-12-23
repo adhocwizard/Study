@@ -583,9 +583,57 @@ endfunction
 //**********************************************************************
 function n = buttord(Fp,Fs,Ap,As)
 
+// Compute the numerator.
   num = log10((10^(As / 10) - 1) / (10^(Ap / 10) - 1))
+
+  // Compute the denominator.
   den = 2*log10(Fs / Fp);
 
+  // Compute the filter order.
+  n = ceil(num / den);
+
+endfunction
+
+//**********************************************************************
+//
+//  Name: chebord
+//
+//  Purpose: The purpose of this function is to compute the
+//  order of an analog Butterworth filter.
+//
+//  Calling Sequence: n = chebord(Fp,Fp,Ap,As)
+//
+//  Inputs:
+//
+//    Fp - The pasband edge of the filter.
+//
+//    Fs - The stopband edge of the filter.
+//
+//    Ap - The passband ripple of the filter, usually the 3dB poiny of
+//    the passband edge.
+//
+//    Ap - The stopband ripple of the filter.
+//
+//  Outputs:
+//
+//    n = The computed order of the filter.
+//
+//**********************************************************************
+function n = chebord(Fp,Fs,Ap,As)
+
+  // Compute passband ripple.
+  epsilon = sqrt(10^(Ap / 10) - 1);
+
+  // Compute passband ripple.
+  lamda = sqrt(10^(As / 10) - 1);
+
+  // Compute numerator.
+  num = acosh(lamda / epsilon);
+
+  // Compute denominator.
+  den = acosh(Fs / Fp);
+
+  // Compute filter order.
   n = ceil(num / den);
 
 endfunction
