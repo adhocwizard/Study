@@ -563,7 +563,7 @@ endfunction
 //  Purpose: The purpose of this function is to compute the
 //  order of an analog Butterworth filter.
 //
-//  Calling Sequence: n = buttord(Fp,Fp,Ap,As)
+//  Calling Sequence: n = buttord(Fp,Fs,Ap,As)
 //
 //  Inputs:
 //
@@ -574,7 +574,7 @@ endfunction
 //    Ap - The passband ripple of the filter, usually the 3dB poiny of
 //    the passband edge.
 //
-//    Ap - The stopband ripple of the filter.
+//    Ap - The stopband attenuation of the filter.
 //
 //  Outputs:
 //
@@ -601,7 +601,7 @@ endfunction
 //  Purpose: The purpose of this function is to compute the
 //  order of an analog Chebyshev filter.
 //
-//  Calling Sequence: n = chebord(Fp,Fp,Ap,As)
+//  Calling Sequence: n = chebord(Fp,Fs,Ap,As)
 //
 //  Inputs:
 //
@@ -612,7 +612,7 @@ endfunction
 //    Ap - The passband ripple of the filter, usually the 3dB poiny of
 //    the passband edge.
 //
-//    Ap - The stopband ripple of the filter.
+//    Ap - The stopband attenuation of the filter.
 //
 //  Outputs:
 //
@@ -645,7 +645,7 @@ endfunction
 //  Purpose: The purpose of this function is to compute the
 //  order of an analog elliptic filter.
 //
-//  Calling Sequence: n = chebord(Fp,Fp,Ap,As)
+//  Calling Sequence: n = chebord(Fp,Fs,Ap,As)
 //
 //  Inputs:
 //
@@ -656,7 +656,7 @@ endfunction
 //    Ap - The passband ripple of the filter, usually the 3dB poiny of
 //    the passband edge.
 //
-//    Ap - The stopband ripple of the filter.
+//    Ap - The stopband attenuation of the filter.
 //
 //  Outputs:
 //
