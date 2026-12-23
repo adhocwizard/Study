@@ -556,4 +556,38 @@ function rxy = crosscorrelate(x,y,lag);
 
 endfunction
 
+//**********************************************************************
+//
+//  Name: buttord
+//
+//  Purpose: The purpose of this function is to compute the
+//  order of an analog Butterworth filter.
+//
+//  Calling Sequence: n = buttord(Fp,Fp,Ap,As)
+//
+//  Inputs:
+//
+//    Fp - The pasband edge of the filter.
+//
+//    Fs - The stopband edge of the filter.
+//
+//    Ap - The passband ripple of the filter, usually the 3dB poiny of
+//    the passband edge.
+//
+//    Ap - The stopband ripple of the filter.
+//
+//  Outputs:
+//
+//    n = The computed order of the filter.
+//
+//**********************************************************************
+function n = buttord(Fp,Fs,Ap,As)
+
+  num = log10((10^(As / 10) - 1) / (10^(Ap / 10) - 1))
+  den = 2*log10(Fs / Fp);
+
+  n = ceil(num / den);
+
+endfunction
+
 
