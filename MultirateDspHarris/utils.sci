@@ -684,7 +684,7 @@ function n = ellipord(Fp,Fs,Ap,As)
   K1_complete = %k(1 - k1^2);
 
   // Compute numerator.
-  num = K * k1_complete;
+  num = K * K1_complete;
 
   // Compute denominator.
   den = K_complete * K1;
