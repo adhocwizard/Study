@@ -583,7 +583,7 @@ endfunction
 //**********************************************************************
 function n = buttord(Fp,Fs,Ap,As)
 
-// Compute the numerator.
+  // Compute the numerator.
   num = log10((10^(As / 10) - 1) / (10^(Ap / 10) - 1))
 
   // Compute the denominator.
@@ -599,7 +599,7 @@ endfunction
 //  Name: chebord
 //
 //  Purpose: The purpose of this function is to compute the
-//  order of an analog Butterworth filter.
+//  order of an analog Chebyshev filter.
 //
 //  Calling Sequence: n = chebord(Fp,Fp,Ap,As)
 //
@@ -624,7 +624,7 @@ function n = chebord(Fp,Fs,Ap,As)
   // Compute passband ripple.
   epsilon = sqrt(10^(Ap / 10) - 1);
 
-  // Compute passband ripple.
+  // Compute stopband ripple.
   lamda = sqrt(10^(As / 10) - 1);
 
   // Compute numerator.
@@ -638,4 +638,59 @@ function n = chebord(Fp,Fs,Ap,As)
 
 endfunction
 
+//**********************************************************************
+//
+//  Name: ellipord
+//
+//  Purpose: The purpose of this function is to compute the
+//  order of an analog elliptic filter.
+//
+//  Calling Sequence: n = chebord(Fp,Fp,Ap,As)
+//
+//  Inputs:
+//
+//    Fp - The pasband edge of the filter.
+//
+//    Fs - The stopband edge of the filter.
+//
+//    Ap - The passband ripple of the filter, usually the 3dB poiny of
+//    the passband edge.
+//
+//    Ap - The stopband ripple of the filter.
+//
+//  Outputs:
+//
+//    n = The computed order of the filter.
+//
+//**********************************************************************
+function n = ellipord(Fp,Fs,Ap,As)
+
+  // Compute passband ripple.
+  ep = sqrt(10^(Ap / 10) - 1);
+
+  // Compute stopband ripple.
+  es = sqrt(10^(As / 10) - 1);
+
+  // Compute selectiity factor.
+  k = Fp / Fs;
+
+  // Compute discrimination factor.
+  k1 = ep / es;
+
+  // Compute complete elliptic integrals.
+  K = %k(k^2);
+  K_complete = %k(1 - k^2);
+  K1 = %k(k1^2);
+  K1_complete = %k(1 - k1^2);
+
+  // Compute numerator.
+  num = K * k1_complete;
+
+  // Compute denominator.
+  den = K_complete * K1;
+
+  // Compute filter order.
+  n = ceil(num / den);
+
+endfunction
 
