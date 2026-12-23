@@ -678,10 +678,10 @@ function n = ellipord(Fp,Fs,Ap,As)
   k1 = ep / es;
 
   // Compute complete elliptic integrals.
-  K = %k(k^2);
-  K_complete = %k(1 - k^2);
-  K1 = %k(k1^2);
-  K1_complete = %k(1 - k1^2);
+  K = %k(k);
+  K_complete = %k(sqrt(1 - k^2));
+  K1 = %k(k1);
+  K1_complete = %k(sqrt(1 - k1^2));
 
   // Compute numerator.
   num = K * K1_complete;
