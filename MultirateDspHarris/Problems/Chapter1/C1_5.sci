@@ -11,7 +11,7 @@ exec('../../utils.sci',-1);
 // Generate time sequence.
 n = 0:0.1:8;
 
-// Set samplw eate.
+// Set sample eate.
 Fs = 48000;
 
 // Set single-sided bandwidth of the signal.
