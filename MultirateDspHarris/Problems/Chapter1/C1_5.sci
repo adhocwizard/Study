@@ -36,4 +36,8 @@ xlabel('Frequency, Hz');
 ylabel('Magnitude');
 
 plot(f * Fs / %pi,s);
+
+// Generate output file.
 xs2eps(1,'C1_5');
+unix("ps2pdf C1_5.eps");
+unix("rm C1_5.eps");
