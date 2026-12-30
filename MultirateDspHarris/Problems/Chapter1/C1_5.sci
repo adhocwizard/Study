@@ -36,4 +36,4 @@ xlabel('Frequency, Hz');
 ylabel('Magnitude');
 
 plot(f * Fs / %pi,s);
-
+xs2eps(1,'C1_5');
